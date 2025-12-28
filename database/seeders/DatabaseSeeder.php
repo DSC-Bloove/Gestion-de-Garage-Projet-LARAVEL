@@ -2,24 +2,21 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Vehicule;
+use App\Models\Technicien;
+use App\Models\Reparation;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
-    public function run(): void
+    public function run()
     {
-        // User::factory(10)->create();
+        $vehicules = Vehicule::factory(10)->create();
+        $techniciens = Technicien::factory(5)->create();
+        $reparations = Reparation::factory(15)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach($reparations as $rep){
+            $rep->techniciens()->attach($techniciens->random(rand(1,3))->pluck('id'));
+        }
     }
 }
